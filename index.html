@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanFlow ERP - Laundry Bersih Sejahtera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Container Notifikasi Toast -->
+  <div id="toast-container"></div>
+
+  <!-- Modal Konfirmasi Custom -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modal-title">Konfirmasi</h3>
+      <p id="modal-desc">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+      <div class="modal-actions">
+        <button class="btn ghost" onclick="closeModal()">Batal</button>
+        <button id="modal-confirm-btn" class="btn danger">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layar Login -->
+  <div id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><circle cx="12" cy="14" r="4"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+        </div>
+        <h1>CleanFlow ERP</h1>
+        <small>Sistem Informasi Enterprise - Laundry Bersih Sejahtera</small>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <label for="login-user">Username</label>
+        <input id="login-user" type="text" placeholder="Contoh: owner / kasir" required autocomplete="username">
+        
+        <label for="login-pass">Password</label>
+        <div class="pass-wrap">
+          <input id="login-pass" type="password" placeholder="Masukkan password" required autocomplete="current-password">
+          <button type="button" id="toggle-pass-btn" class="toggle-pass" onclick="togglePass()" title="Tampilkan/Sembunyikan Password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        
+        <p id="login-err" class="neg" style="display:none;font-size:13px;margin:10px 0 0;font-weight:500"></p>
+        <button id="btn-login" type="submit" class="btn" style="width:100%;margin-top:18px;padding:11px">Masuk ke Sistem</button>
+      </form>
+
+      <div class="security-notice">
+        Akses terbatas hanya untuk pengguna terdaftar.<br>Hubungi Owner jika memerlukan akun akses.
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplikasi Utama ERP -->
+  <div id="erp-layout" class="erp-wrap" style="display:none">
+    <aside>
+      <h1>CleanFlow ERP</h1>
+      <small>Laundry Bersih Sejahtera</small>
+      <div class="user-badge" id="user-info"></div>
+      <div id="nav"></div>
+      <div class="aside-footer">
+        <button id="btn-reset" onclick="confirmResetData()" style="color:#7fa5ba">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset data demo
+        </button>
+        <button onclick="handleLogout()" style="color:#f59e9e">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar (Logout)
+        </button>
+      </div>
+    </aside>
+    <main id="app"></main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
